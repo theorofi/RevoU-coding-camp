@@ -1,0 +1,1450 @@
+/* ============================================================
+   SPIDER WEBSITE — style.css
+   Dark forest theme, glassmorphism, scroll-reveal, animations
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. CSS CUSTOM PROPERTIES (design tokens)
+   ------------------------------------------------------------ */
+:root {
+  /* Color Palette — Dark Forest Theme */
+  --color-bg: #0a0a0a;
+  --color-bg-secondary: #111a11;
+  --color-surface: rgba(255, 255, 255, 0.05);
+  --color-surface-hover: rgba(255, 255, 255, 0.09);
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-accent: #4a7c4e;
+  --color-accent-light: #78b87e;
+  --color-amber: #c8923a;
+  --color-amber-light: #e8b05a;
+  --color-danger: #8b1a1a;
+  --color-text-primary: #e8e8e0;
+  --color-text-secondary: #9a9a8a;
+  --color-text-muted: #5a5a4a;
+
+  /* Typography */
+  --font-display: "Georgia", "Times New Roman", serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Courier New", monospace;
+
+  /* Typographic Scale (fluid via clamp) */
+  --text-xs: clamp(0.65rem, 1.5vw, 0.75rem);
+  --text-sm: clamp(0.75rem, 1.8vw, 0.875rem);
+  --text-base: clamp(0.875rem, 2vw, 1rem);
+  --text-md: clamp(1rem, 2.5vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 3vw, 1.5rem);
+  --text-xl: clamp(1.5rem, 4vw, 2rem);
+  --text-2xl: clamp(2rem, 6vw, 3.5rem);
+  --text-hero: clamp(3rem, 12vw, 8rem);
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-blur: blur(12px);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+
+  /* Animation Timing */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 600ms;
+
+  /* Z-index layers */
+  --z-base: 1;
+  --z-card: 10;
+  --z-tooltip: 100;
+  --z-navbar: 1000;
+  --z-overlay: 2000;
+
+  /* Layout */
+  --container-max: 1200px;
+  --navbar-height: 64px;
+}
+
+/* ------------------------------------------------------------
+   2. CSS RESET
+   ------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ------------------------------------------------------------
+   3. BASE STYLES
+   ------------------------------------------------------------ */
+body {
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}
+
+h2 {
+  font-size: var(--text-2xl);
+  color: var(--color-accent-light);
+  text-align: center;
+  margin-bottom: var(--space-12);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--font-body);
+  border: none;
+  background: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ------------------------------------------------------------
+   4. LAYOUT UTILITIES
+   ------------------------------------------------------------ */
+.container {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-6);
+}
+
+section {
+  padding: var(--space-24) var(--space-6);
+  position: relative;
+}
+
+.section-inner {
+  max-width: var(--container-max);
+  margin-inline: auto;
+}
+
+/* Responsive grid helpers */
+/* Spider/Habitat cards: auto-fit with minmax(260px, 1fr) per spec 5.5, 7.3 */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-6);
+}
+
+/* Fact cards: auto-fit with minmax(200px, 1fr) per spec 13.3 */
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-6);
+}
+
+/* Stats counter: auto-fit with minmax(140px, 1fr) */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-8);
+  margin-top: var(--space-12);
+}
+
+/* Collapse to single column on very small screens */
+@media (max-width: 479px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .facts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 480px — 2-column grids for spider/habitat/fact cards */
+@media (min-width: 480px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .facts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 768px — 3-column grids, full nav (handled per-section below) */
+@media (min-width: 768px) {
+  .cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .cards-grid {
+    gap: var(--space-8);
+  }
+}
+
+/* 1440px — enforce container max-width cap */
+@media (min-width: 1440px) {
+  .container,
+  .section-inner {
+    max-width: var(--container-max);
+  }
+
+  section {
+    padding-inline: calc((100vw - var(--container-max)) / 2 + var(--space-6));
+  }
+}
+
+/* ------------------------------------------------------------
+   5. GLASSMORPHISM CARD
+   ------------------------------------------------------------ */
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  border-radius: 12px;
+  padding: var(--space-6);
+  transition:
+    transform var(--duration-normal) var(--ease-snap),
+    background var(--duration-normal) ease,
+    box-shadow var(--duration-normal) ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-6px);
+  background: var(--color-surface-hover);
+  box-shadow:
+    0 16px 48px rgba(0, 0, 0, 0.6),
+    0 0 20px rgba(74, 124, 78, 0.15);
+}
+
+/* ------------------------------------------------------------
+   6. SCROLL-REVEAL SYSTEM
+   ------------------------------------------------------------ */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+
+[data-reveal].revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-reveal="left"] {
+  transform: translateX(-40px);
+}
+
+[data-reveal="right"] {
+  transform: translateX(40px);
+}
+
+[data-reveal="fade"] {
+  transform: none;
+}
+
+[data-reveal="counter"] {
+  transform: translateY(20px);
+}
+
+/* Stagger delays for grid children */
+.cards-grid .glass-card:nth-child(2),
+.facts-grid .fact-card:nth-child(2) {
+  transition-delay: 0.1s;
+}
+.cards-grid .glass-card:nth-child(3),
+.facts-grid .fact-card:nth-child(3) {
+  transition-delay: 0.2s;
+}
+.cards-grid .glass-card:nth-child(4),
+.facts-grid .fact-card:nth-child(4) {
+  transition-delay: 0.15s;
+}
+.cards-grid .glass-card:nth-child(5),
+.facts-grid .fact-card:nth-child(5) {
+  transition-delay: 0.25s;
+}
+.cards-grid .glass-card:nth-child(6),
+.facts-grid .fact-card:nth-child(6) {
+  transition-delay: 0.3s;
+}
+
+/* ------------------------------------------------------------
+   7. CSS KEYFRAME ANIMATIONS
+   ------------------------------------------------------------ */
+
+/* Hero floating spider */
+@keyframes floatSpider {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-18px) rotate(-3deg);
+  }
+  75% {
+    transform: translateY(10px) rotate(3deg);
+  }
+}
+
+/* Web strand glow pulse */
+@keyframes webGlow {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Fade-in for tooltips and overlays */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Slide-up reveal */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Counter number pop on completion */
+@keyframes counterPop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Reaction text entrance */
+@keyframes reactionAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Reaction spider wiggle */
+@keyframes spiderWiggle {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  20% {
+    transform: rotate(-8deg) scale(1.1);
+  }
+  40% {
+    transform: rotate(8deg) scale(1.1);
+  }
+  60% {
+    transform: rotate(-5deg) scale(1.05);
+  }
+  80% {
+    transform: rotate(5deg) scale(1.05);
+  }
+}
+
+/* Navbar bg fade */
+@keyframes navbarFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Anatomy tooltip appearance */
+@keyframes tooltipFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Hero text staggered reveal */
+@keyframes heroTextReveal {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+    letter-spacing: 0.3em;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: 0.12em;
+  }
+}
+
+/* Web strand highlight pulse */
+@keyframes strandPulse {
+  0%,
+  100% {
+    stroke-width: 2;
+  }
+  50% {
+    stroke-width: 3;
+  }
+}
+
+/* ------------------------------------------------------------
+   8. NAVBAR
+   ------------------------------------------------------------ */
+#navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: var(--z-navbar);
+  height: var(--navbar-height);
+  transition:
+    background var(--duration-normal) ease,
+    backdrop-filter var(--duration-normal) ease;
+}
+
+#navbar.scrolled {
+  background: rgba(10, 10, 10, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-border);
+  animation: navbarFade 0.3s ease;
+}
+
+#navbar nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-6);
+}
+
+.nav-logo {
+  font-size: 1.8rem;
+  text-decoration: none;
+  filter: drop-shadow(0 0 8px var(--color-accent));
+  transition: transform var(--duration-fast) ease;
+}
+
+.nav-logo:hover {
+  transform: scale(1.2) rotate(-10deg);
+}
+
+.nav-links {
+  display: none;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: color var(--duration-fast) ease;
+  position: relative;
+  padding-bottom: 2px;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--color-accent-light);
+  transition: width var(--duration-normal) ease;
+}
+
+.nav-links a:hover {
+  color: var(--color-accent-light);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* Hamburger button */
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.hamburger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--color-text-primary);
+  border-radius: 2px;
+  transition:
+    transform var(--duration-normal) ease,
+    opacity var(--duration-normal) ease;
+}
+
+/* Hamburger open state — X shape */
+.hamburger.open span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.open span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+/* Mobile nav overlay */
+.nav-links.nav-open {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: var(--navbar-height);
+  left: 0;
+  right: 0;
+  background: rgba(10, 10, 10, 0.97);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: var(--space-8) var(--space-6);
+  gap: var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+  z-index: var(--z-navbar);
+}
+
+.nav-links.nav-open a {
+  font-size: var(--text-md);
+}
+
+/* Desktop nav */
+@media (min-width: 768px) {
+  .nav-links {
+    display: flex;
+  }
+  .hamburger {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------
+   9. HERO SECTION
+   ------------------------------------------------------------ */
+#hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: radial-gradient(ellipse at 30% 40%, #0d1f0d 0%, #050a05 40%, #0a0a0a 100%);
+  overflow: hidden;
+  padding-top: var(--navbar-height);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  padding: var(--space-8);
+}
+
+.hero-title {
+  font-size: var(--text-hero);
+  font-family: var(--font-display);
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  line-height: 0.9;
+  animation: heroTextReveal 1.2s var(--ease-out) both;
+  text-shadow: 0 0 80px rgba(74, 124, 78, 0.4);
+}
+
+.hero-subtitle {
+  font-size: var(--text-xl);
+  color: var(--color-accent-light);
+  font-style: italic;
+  margin-top: var(--space-4);
+  animation: heroTextReveal 1.2s var(--ease-out) 0.2s both;
+}
+
+.hero-description {
+  color: var(--color-text-secondary);
+  font-size: var(--text-md);
+  max-width: 520px;
+  margin: var(--space-6) auto var(--space-8);
+  animation: fadeIn 1.2s ease 0.5s both;
+  line-height: 1.7;
+}
+
+.hero-cta {
+  display: inline-block;
+  padding: var(--space-4) var(--space-8);
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light));
+  color: #0a0a0a;
+  font-weight: 700;
+  font-size: var(--text-sm);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  transition:
+    transform var(--duration-normal) var(--ease-snap),
+    box-shadow var(--duration-normal) ease;
+  animation: fadeIn 1s ease 0.8s both;
+  box-shadow: 0 4px 20px rgba(74, 124, 78, 0.4);
+}
+
+.hero-cta:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 32px rgba(74, 124, 78, 0.6);
+}
+
+/* Hero corner web decorations */
+.hero-web-corner {
+  position: absolute;
+  z-index: 1;
+  opacity: 0.35;
+}
+
+.hero-web-corner--tl {
+  top: 0;
+  left: 0;
+  transform: none;
+}
+
+.hero-web-corner--tr {
+  top: 0;
+  right: 0;
+  transform: scaleX(-1);
+}
+
+.hero-web-corner--bl {
+  bottom: 0;
+  left: 0;
+  transform: scaleY(-1);
+}
+
+.hero-web-corner--br {
+  bottom: 0;
+  right: 0;
+  transform: scale(-1, -1);
+}
+
+/* Floating spider */
+.floating-spider {
+  position: absolute;
+  top: 15%;
+  right: 12%;
+  z-index: 2;
+  animation: floatSpider 4s ease-in-out infinite;
+  opacity: 0.8;
+  filter: drop-shadow(0 0 12px rgba(74, 124, 78, 0.6));
+}
+
+/* Scroll indicator */
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: var(--space-8);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  animation: fadeIn 2s ease 1.5s both;
+}
+
+.scroll-arrow {
+  width: 20px;
+  height: 20px;
+  border-right: 2px solid var(--color-text-muted);
+  border-bottom: 2px solid var(--color-text-muted);
+  transform: rotate(45deg);
+  animation: floatSpider 2s ease-in-out infinite;
+}
+
+/* ------------------------------------------------------------
+   10. INTRODUCTION SECTION
+   ------------------------------------------------------------ */
+#intro {
+  background: var(--color-bg-secondary);
+}
+
+#intro .section-inner {
+  max-width: 860px;
+}
+
+.intro-text {
+  color: var(--color-text-secondary);
+  font-size: var(--text-md);
+  text-align: center;
+  line-height: 1.8;
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+/* Stats */
+.stat {
+  text-align: center;
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  transition:
+    border-color var(--duration-normal) ease,
+    background var(--duration-normal) ease;
+}
+
+.stat:hover {
+  border-color: var(--color-accent);
+  background: var(--color-surface-hover);
+}
+
+.stat-value {
+  display: block;
+  font-size: var(--text-2xl);
+  font-family: var(--font-display);
+  font-weight: bold;
+  color: var(--color-accent-light);
+  line-height: 1;
+}
+
+/* 400M+ suffix */
+.stat-value[data-target="400"]::after {
+  content: "M+";
+  font-size: 0.5em;
+  vertical-align: super;
+}
+
+.stat.counter-popped .stat-value {
+  animation: counterPop 0.4s var(--ease-snap);
+}
+
+.stat-label {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-top: var(--space-2);
+}
+
+/* ------------------------------------------------------------
+   11. SPIDER TYPES SECTION
+   ------------------------------------------------------------ */
+#types {
+  background: var(--color-bg);
+}
+
+.spider-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spider-card-icon {
+  font-size: 3rem;
+  margin-bottom: var(--space-4);
+  display: block;
+  text-align: center;
+  filter: drop-shadow(0 0 8px var(--color-accent));
+  transition: transform var(--duration-normal) var(--ease-snap);
+}
+
+.spider-card:hover .spider-card-icon {
+  transform: scale(1.15) rotate(-5deg);
+}
+
+.spider-card-name {
+  font-size: var(--text-lg);
+  color: var(--color-accent-light);
+  font-family: var(--font-display);
+  margin-bottom: var(--space-2);
+  text-align: center;
+}
+
+.spider-card-family {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  text-align: center;
+  margin-bottom: var(--space-4);
+}
+
+.spider-card-description {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin-bottom: var(--space-4);
+}
+
+.spider-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-4);
+  margin-top: auto;
+}
+
+.spider-card-meta-item {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.spider-card-meta-item strong {
+  color: var(--color-amber-light);
+}
+
+.spider-card-extra {
+  margin-top: var(--space-4);
+  padding: var(--space-3);
+  background: rgba(74, 124, 78, 0.1);
+  border-left: 2px solid var(--color-accent);
+  border-radius: 0 4px 4px 0;
+  font-size: var(--text-xs);
+  color: var(--color-accent-light);
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity var(--duration-normal) ease,
+    transform var(--duration-normal) ease;
+}
+
+.spider-card:hover .spider-card-extra {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.spider-card--black-widow .spider-card-name {
+  color: #cc4444;
+}
+
+.spider-card--black-widow .spider-card-icon {
+  filter: drop-shadow(0 0 8px #8b1a1a);
+}
+
+/* ------------------------------------------------------------
+   12. ANATOMY SECTION
+   ------------------------------------------------------------ */
+#anatomy {
+  background: var(--color-bg-secondary);
+}
+
+.anatomy-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.anatomy-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 4 / 3;
+}
+
+.anatomy-wrapper svg {
+  width: 100%;
+  height: auto;
+}
+
+/* Anatomy label buttons */
+.anatomy-label {
+  position: absolute;
+  background: rgba(74, 124, 78, 0.2);
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent-light);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    transform var(--duration-fast) ease;
+  transform: translate(-50%, -50%);
+  z-index: var(--z-card);
+  font-family: var(--font-body);
+}
+
+.anatomy-label:hover,
+.anatomy-label:focus {
+  background: rgba(74, 124, 78, 0.5);
+  color: #fff;
+  transform: translate(-50%, -50%) scale(1.05);
+  outline: 2px solid var(--color-accent-light);
+  outline-offset: 2px;
+}
+
+/* Anatomy tooltip */
+#anatomy-tooltip {
+  position: absolute;
+  z-index: var(--z-tooltip);
+  background: rgba(17, 26, 17, 0.95);
+  border: 1px solid var(--color-accent);
+  border-radius: 8px;
+  padding: var(--space-4) var(--space-6);
+  max-width: 260px;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.2s ease,
+    visibility 0.2s ease;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.5),
+    0 0 16px rgba(74, 124, 78, 0.2);
+}
+
+#anatomy-tooltip.visible {
+  opacity: 1;
+  visibility: visible;
+  animation: tooltipFadeIn 0.2s ease;
+}
+
+.tooltip-title {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-accent-light);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-2);
+  font-family: var(--font-display);
+}
+
+.tooltip-desc {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.anatomy-info {
+  max-width: 400px;
+  text-align: center;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+}
+
+/* ------------------------------------------------------------
+   13. HABITATS SECTION
+   ------------------------------------------------------------ */
+#habitats {
+  background: var(--color-bg);
+}
+
+.habitat-card-icon {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: var(--space-4);
+  text-align: center;
+  transition: transform var(--duration-normal) var(--ease-snap);
+}
+
+.habitat-card:hover .habitat-card-icon {
+  transform: scale(1.1);
+}
+
+.habitat-card-name {
+  font-size: var(--text-lg);
+  color: var(--color-accent-light);
+  font-family: var(--font-display);
+  text-align: center;
+  margin-bottom: var(--space-3);
+}
+
+.habitat-card-desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* ------------------------------------------------------------
+   14. HOW SPIDERS HUNT SECTION
+   ------------------------------------------------------------ */
+#hunt {
+  background: var(--color-bg-secondary);
+}
+
+.hunt-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  max-width: var(--container-max);
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .hunt-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.hunt-card {
+  text-align: center;
+}
+
+.hunt-card-icon {
+  font-size: 3rem;
+  margin-bottom: var(--space-4);
+  display: block;
+  transition: transform var(--duration-normal) var(--ease-snap);
+}
+
+.hunt-card:hover .hunt-card-icon {
+  transform: scale(1.15);
+}
+
+.hunt-card-title {
+  font-size: var(--text-lg);
+  color: var(--color-amber-light);
+  font-family: var(--font-display);
+  margin-bottom: var(--space-4);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.hunt-card-desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+/* ------------------------------------------------------------
+   15. SPIDER WEB SECTION
+   ------------------------------------------------------------ */
+#web {
+  background: var(--color-bg);
+}
+
+.web-section-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-12);
+  max-width: var(--container-max);
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .web-section-inner {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.web-visual-container {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 420px;
+  cursor: crosshair;
+}
+
+#spider-web-svg {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 20px rgba(120, 184, 126, 0.15));
+  transition: filter var(--duration-normal) ease;
+}
+
+#spider-web-svg:hover {
+  filter: drop-shadow(0 0 30px rgba(120, 184, 126, 0.3));
+}
+
+/* Web strand default */
+#spider-web-svg line,
+#spider-web-svg path {
+  stroke: rgba(120, 184, 126, 0.35);
+  stroke-width: 1;
+  transition:
+    stroke 0.15s ease,
+    stroke-width 0.15s ease,
+    filter 0.15s ease;
+}
+
+/* Highlighted strands */
+#spider-web-svg .web-highlight {
+  stroke: rgba(120, 184, 126, 0.95) !important;
+  stroke-width: 2 !important;
+  filter: drop-shadow(0 0 4px rgba(120, 184, 126, 0.8));
+  animation: strandPulse 0.6s ease infinite;
+}
+
+.web-info {
+  flex: 1;
+}
+
+.web-info h3 {
+  font-size: var(--text-xl);
+  color: var(--color-accent-light);
+  font-family: var(--font-display);
+  margin-bottom: var(--space-4);
+}
+
+.web-info p {
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.8;
+  margin-bottom: var(--space-4);
+}
+
+.web-fact {
+  background: var(--glass-bg);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-accent);
+  border-radius: 0 8px 8px 0;
+  padding: var(--space-4) var(--space-6);
+  font-size: var(--text-sm);
+  color: var(--color-accent-light);
+  margin-top: var(--space-4);
+}
+
+/* ------------------------------------------------------------
+   16. INTERESTING FACTS SECTION
+   ------------------------------------------------------------ */
+#facts {
+  background: var(--color-bg-secondary);
+}
+
+.fact-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  transition:
+    border-color var(--duration-normal) ease,
+    background var(--duration-normal) ease,
+    transform var(--duration-normal) var(--ease-snap);
+}
+
+.fact-card:hover {
+  border-color: var(--color-accent);
+  background: var(--color-surface-hover);
+  transform: translateY(-4px);
+}
+
+.fact-card-icon {
+  font-size: 1.8rem;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.fact-card-text {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+/* ------------------------------------------------------------
+   17. REACTION WIDGET SECTION
+   ------------------------------------------------------------ */
+#reaction {
+  background: var(--color-bg);
+  text-align: center;
+}
+
+.reaction-widget {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  max-width: 600px;
+  margin-inline: auto;
+}
+
+.ask-btn {
+  padding: var(--space-4) var(--space-12);
+  background: linear-gradient(135deg, var(--color-accent), #2d5230);
+  color: var(--color-accent-light);
+  font-size: var(--text-md);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid var(--color-accent);
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    transform var(--duration-normal) var(--ease-snap),
+    box-shadow var(--duration-normal) ease,
+    background var(--duration-normal) ease;
+  box-shadow: 0 4px 20px rgba(74, 124, 78, 0.3);
+}
+
+.ask-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 32px rgba(74, 124, 78, 0.5);
+  background: linear-gradient(135deg, var(--color-accent-light), var(--color-accent));
+  color: #0a0a0a;
+}
+
+.ask-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.reaction-spider {
+  font-size: 4rem;
+  display: block;
+  transition: transform var(--duration-normal) ease;
+  filter: drop-shadow(0 0 12px rgba(74, 124, 78, 0.5));
+}
+
+.reaction-spider.reaction-active {
+  animation: spiderWiggle 0.6s var(--ease-snap);
+}
+
+#spider-reaction-output {
+  min-height: 3rem;
+  font-size: var(--text-lg);
+  color: var(--color-accent-light);
+  font-style: italic;
+  font-family: var(--font-display);
+  text-align: center;
+  padding: var(--space-4) var(--space-6);
+  border-left: 3px solid var(--color-accent);
+  border-right: 3px solid var(--color-accent);
+  background: var(--color-surface);
+  border-radius: 4px;
+  opacity: 0;
+  transition: opacity var(--duration-fast) ease;
+}
+
+#spider-reaction-output.has-content {
+  opacity: 1;
+}
+
+#spider-reaction-output.reaction-animate {
+  animation: reactionAppear 0.4s var(--ease-out);
+}
+
+/* ------------------------------------------------------------
+   18. CLOSING SECTION
+   ------------------------------------------------------------ */
+#closing {
+  background: var(--color-bg-secondary);
+  text-align: center;
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#closing .section-inner {
+  max-width: 640px;
+}
+
+#closing h2 {
+  font-size: var(--text-2xl);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-6);
+}
+
+.closing-text {
+  color: var(--color-text-secondary);
+  font-size: var(--text-md);
+  line-height: 1.8;
+  margin-bottom: var(--space-8);
+}
+
+#back-to-top {
+  padding: var(--space-4) var(--space-8);
+  background: transparent;
+  color: var(--color-accent-light);
+  border: 1px solid var(--color-accent);
+  font-size: var(--text-sm);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  transition:
+    background var(--duration-normal) ease,
+    color var(--duration-normal) ease,
+    transform var(--duration-normal) var(--ease-snap),
+    box-shadow var(--duration-normal) ease;
+}
+
+#back-to-top:hover {
+  background: var(--color-accent);
+  color: #0a0a0a;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 24px rgba(74, 124, 78, 0.4);
+}
+
+/* ------------------------------------------------------------
+   19. FOOTER
+   ------------------------------------------------------------ */
+footer {
+  background: #050505;
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-8) var(--space-6);
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+}
+
+/* ------------------------------------------------------------
+   20. PREFERS-REDUCED-MOTION
+   ------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .floating-spider {
+    animation: none;
+  }
+
+  #spider-reaction-output.reaction-animate {
+    animation: none;
+  }
+
+  .reaction-spider.reaction-active {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------
+   21. SECTION ACCENT DIVIDERS
+   ------------------------------------------------------------ */
+section::before {
+  content: none;
+}
+
+.section-divider {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-light));
+  margin: 0 auto var(--space-6);
+  border-radius: 2px;
+}
+
+/* ------------------------------------------------------------
+   22. SCROLLBAR STYLING
+   ------------------------------------------------------------ */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-accent);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-light);
+}
+
+/* ------------------------------------------------------------
+   23. SELECTION
+   ------------------------------------------------------------ */
+::selection {
+  background: rgba(74, 124, 78, 0.4);
+  color: var(--color-text-primary);
+}
+
+/* ------------------------------------------------------------
+   24. FOCUS STYLES (accessibility)
+   ------------------------------------------------------------ */
+:focus-visible {
+  outline: 2px solid var(--color-accent-light);
+  outline-offset: 3px;
+  border-radius: 2px;
+}

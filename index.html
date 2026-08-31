@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spider — Eight Legs. Endless Stories.</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+       ============================================================ -->
+  <header id="navbar">
+    <nav>
+      <a class="nav-logo" href="#hero" aria-label="Spider website home">🕷</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#hero">HOME</a></li>
+        <li><a href="#intro">ABOUT</a></li>
+        <li><a href="#types">TYPES</a></li>
+        <li><a href="#anatomy">ANATOMY</a></li>
+        <li><a href="#habitats">HABITATS</a></li>
+        <li><a href="#facts">FACTS</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ============================================================
+       HERO SECTION
+       ============================================================ -->
+  <section id="hero">
+
+    <!-- Corner web decorations — top left -->
+    <svg class="hero-web-corner hero-web-corner--tl" width="220" height="220" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+      <g stroke="rgba(120,184,126,0.5)" stroke-width="1">
+        <!-- Spokes from corner -->
+        <line x1="0" y1="0" x2="220" y2="0"/>
+        <line x1="0" y1="0" x2="220" y2="110"/>
+        <line x1="0" y1="0" x2="180" y2="220"/>
+        <line x1="0" y1="0" x2="0" y2="220"/>
+        <line x1="0" y1="0" x2="110" y2="220"/>
+        <!-- Concentric arcs approximated as lines -->
+        <line x1="50" y1="0" x2="0" y2="50"/>
+        <line x1="100" y1="0" x2="50" y2="50"/>
+        <line x1="50" y1="50" x2="0" y2="100"/>
+        <line x1="150" y1="0" x2="100" y2="50"/>
+        <line x1="100" y1="50" x2="50" y2="100"/>
+        <line x1="50" y1="100" x2="0" y2="150"/>
+        <line x1="200" y1="0" x2="150" y2="50"/>
+        <line x1="150" y1="50" x2="100" y2="100"/>
+        <line x1="100" y1="100" x2="50" y2="150"/>
+        <line x1="50" y1="150" x2="0" y2="200"/>
+        <line x1="220" y1="30" x2="190" y2="60"/>
+        <line x1="190" y1="60" x2="150" y2="100"/>
+        <line x1="150" y1="100" x2="100" y2="150"/>
+        <line x1="100" y1="150" x2="50" y2="200"/>
+        <line x1="220" y1="80" x2="180" y2="120"/>
+        <line x1="180" y1="120" x2="130" y2="170"/>
+        <line x1="130" y1="170" x2="80" y2="220"/>
+      </g>
+    </svg>
+
+    <!-- Corner web — top right (mirrored via CSS) -->
+    <svg class="hero-web-corner hero-web-corner--tr" width="220" height="220" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+      <g stroke="rgba(120,184,126,0.5)" stroke-width="1">
+        <line x1="0" y1="0" x2="220" y2="0"/>
+        <line x1="0" y1="0" x2="220" y2="110"/>
+        <line x1="0" y1="0" x2="180" y2="220"/>
+        <line x1="0" y1="0" x2="0" y2="220"/>
+        <line x1="0" y1="0" x2="110" y2="220"/>
+        <line x1="50" y1="0" x2="0" y2="50"/>
+        <line x1="100" y1="0" x2="50" y2="50"/>
+        <line x1="50" y1="50" x2="0" y2="100"/>
+        <line x1="150" y1="0" x2="100" y2="50"/>
+        <line x1="100" y1="50" x2="50" y2="100"/>
+        <line x1="50" y1="100" x2="0" y2="150"/>
+        <line x1="200" y1="0" x2="150" y2="50"/>
+        <line x1="150" y1="50" x2="100" y2="100"/>
+        <line x1="100" y1="100" x2="50" y2="150"/>
+        <line x1="50" y1="150" x2="0" y2="200"/>
+      </g>
+    </svg>
+
+    <!-- Floating spider -->
+    <svg class="floating-spider" width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+      <!-- Body -->
+      <ellipse cx="40" cy="38" rx="12" ry="10" fill="rgba(74,124,78,0.9)" stroke="rgba(120,184,126,0.8)" stroke-width="1"/>
+      <!-- Abdomen -->
+      <ellipse cx="40" cy="52" rx="10" ry="12" fill="rgba(50,90,52,0.9)" stroke="rgba(120,184,126,0.8)" stroke-width="1"/>
+      <!-- Eyes -->
+      <circle cx="36" cy="33" r="2" fill="rgba(200,230,200,0.9)"/>
+      <circle cx="44" cy="33" r="2" fill="rgba(200,230,200,0.9)"/>
+      <circle cx="33" cy="36" r="1.5" fill="rgba(200,230,200,0.7)"/>
+      <circle cx="47" cy="36" r="1.5" fill="rgba(200,230,200,0.7)"/>
+      <!-- Legs left side -->
+      <line x1="28" y1="35" x2="12" y2="24" stroke="rgba(120,184,126,0.9)" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="27" y1="38" x2="10" y2="34" stroke="rgba(120,184,126,0.9)" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="27" y1="41" x2="10" y2="46" stroke="rgba(120,184,126,0.9)" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="29" y1="44" x2="14" y2="56" stroke="rgba(120,184,126,0.9)" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- Legs right side -->
+      <line x1="52" y1="35" x2="68" y2="24" stroke="rgba(120,184,126,0.9)" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="53" y1="38" x2="70" y2="34" stroke="rgba(120,184,126,0.9)" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="53" y1="41" x2="70" y2="46" stroke="rgba(120,184,126,0.9)" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="51" y1="44" x2="66" y2="56" stroke="rgba(120,184,126,0.9)" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- Silk thread -->
+      <line x1="40" y1="24" x2="40" y2="5" stroke="rgba(120,184,126,0.5)" stroke-width="0.8" stroke-dasharray="2,2"/>
+    </svg>
+
+    <!-- Hero content -->
+    <div class="hero-content">
+      <h1 class="hero-title">SPIDER</h1>
+      <p class="hero-subtitle">Eight legs. Endless stories.</p>
+      <p class="hero-description">
+        From ancient forests to modern cities, spiders have been weaving their
+        world for over 400 million years. Masters of silk, stealth, and survival —
+        meet the architects of nature's most elegant traps.
+      </p>
+      <button class="hero-cta" data-scroll-target="intro">EXPLORE SPIDERS</button>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="hero-scroll-indicator" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="scroll-arrow"></div>
+    </div>
+
+  </section>
+
+  <!-- ============================================================
+       INTRODUCTION SECTION
+       ============================================================ -->
+  <section id="intro">
+    <div class="section-inner">
+      <h2 data-reveal="fade">THE WORLD OF SPIDERS</h2>
+      <div class="section-divider"></div>
+      <p class="intro-text" data-reveal="up">
+        Spiders are among Earth's most successful predators. Found on every continent
+        except Antarctica, these eight-legged arthropods have colonised deserts,
+        rainforests, ocean shorelines, and skyscraper rooftops. With over 45,000
+        described species, they range from the 28mm Patu digua to the 30cm
+        Goliath birdeater — each a finely tuned hunting machine.
+      </p>
+
+      <!-- Stats counter -->
+      <div class="stats-grid" data-reveal="counter">
+        <div class="stat">
+          <span class="stat-value" data-target="8">0</span>
+          <span class="stat-label">Legs</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" data-target="2">0</span>
+          <span class="stat-label">Body Segments</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" data-target="8">0</span>
+          <span class="stat-label">Eyes</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" data-target="400">0</span>
+          <span class="stat-label">Years of Evolution</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SPIDER TYPES SECTION
+       ============================================================ -->
+  <section id="types">
+    <div class="section-inner">
+      <h2 data-reveal="fade">SPIDER SPECIES</h2>
+      <div class="section-divider"></div>
+      <div class="cards-grid">
+
+        <!-- Jumping Spider -->
+        <article class="spider-card glass-card" data-reveal="up">
+          <span class="spider-card-icon" aria-hidden="true">🕷</span>
+          <h3 class="spider-card-name">Jumping Spider</h3>
+          <p class="spider-card-family">Salticidae</p>
+          <p class="spider-card-description">
+            The most curious and visually acute spiders in the world. Jumping spiders
+            possess the sharpest vision of any arthropod, with large forward-facing eyes
+            that give them a distinctive, almost endearing appearance.
+          </p>
+          <div class="spider-card-meta">
+            <div class="spider-card-meta-item"><strong>Habitat:</strong> Global — forests, meadows, urban</div>
+            <div class="spider-card-meta-item"><strong>Trait:</strong> Can jump 50× their own body length</div>
+          </div>
+          <div class="spider-card-extra">
+            Their principal eyes can rotate to track prey without moving their body — making them remarkable ambush predators.
+          </div>
+        </article>
+
+        <!-- Orb-Weaver -->
+        <article class="spider-card glass-card" data-reveal="up">
+          <span class="spider-card-icon" aria-hidden="true">🕸</span>
+          <h3 class="spider-card-name">Orb-Weaver</h3>
+          <p class="spider-card-family">Araneidae</p>
+          <p class="spider-card-description">
+            Architects of the iconic circular spiral webs seen glittering with dew
+            on autumn mornings. Orb-weavers rebuild their webs nightly, consuming
+            the old silk to recycle proteins.
+          </p>
+          <div class="spider-card-meta">
+            <div class="spider-card-meta-item"><strong>Habitat:</strong> Gardens, forests, meadows</div>
+            <div class="spider-card-meta-item"><strong>Trait:</strong> Rebuilds entire web every night</div>
+          </div>
+          <div class="spider-card-extra">
+            Orb-weaver silk is one of nature's strongest materials by weight — stronger than Kevlar at the same diameter.
+          </div>
+        </article>
+
+        <!-- Wolf Spider -->
+        <article class="spider-card glass-card" data-reveal="up">
+          <span class="spider-card-icon" aria-hidden="true">🐺</span>
+          <h3 class="spider-card-name">Wolf Spider</h3>
+          <p class="spider-card-family">Lycosidae</p>
+          <p class="spider-card-description">
+            Solitary, agile hunters that chase prey on foot rather than waiting
+            in a web. Wolf spiders carry their egg sac attached to their spinnerets
+            and their spiderlings on their backs after hatching.
+          </p>
+          <div class="spider-card-meta">
+            <div class="spider-card-meta-item"><strong>Habitat:</strong> Grasslands, forests, gardens</div>
+            <div class="spider-card-meta-item"><strong>Trait:</strong> Carries young on its back</div>
+          </div>
+          <div class="spider-card-extra">
+            Wolf spider eyes reflect light like cats — a tapetum lucidum makes them easy to spot at night with a torch.
+          </div>
+        </article>
+
+        <!-- Tarantula -->
+        <article class="spider-card glass-card" data-reveal="up">
+          <span class="spider-card-icon" aria-hidden="true">🦟</span>
+          <h3 class="spider-card-name">Tarantula</h3>
+          <p class="spider-card-family">Theraphosidae</p>
+          <p class="spider-card-description">
+            The giants of the spider world. Despite their fearsome reputation,
+            most tarantulas are docile and their venom is milder than a bee sting.
+            They can live for 20–25 years in captivity.
+          </p>
+          <div class="spider-card-meta">
+            <div class="spider-card-meta-item"><strong>Habitat:</strong> Tropical forests, deserts, grasslands</div>
+            <div class="spider-card-meta-item"><strong>Trait:</strong> Can live over 20 years</div>
+          </div>
+          <div class="spider-card-extra">
+            New World tarantulas flick urticating hairs as a defence mechanism — causing intense irritation to predators' eyes and skin.
+          </div>
+        </article>
+
+        <!-- Huntsman Spider -->
+        <article class="spider-card glass-card" data-reveal="up">
+          <span class="spider-card-icon" aria-hidden="true">👁</span>
+          <h3 class="spider-card-name">Huntsman Spider</h3>
+          <p class="spider-card-family">Sparassidae</p>
+          <p class="spider-card-description">
+            Speed demons of the spider world, capable of moving up to 1 metre per
+            second. Huntsman spiders have a crab-like leg posture and can slide
+            through the narrowest gaps.
+          </p>
+          <div class="spider-card-meta">
+            <div class="spider-card-meta-item"><strong>Habitat:</strong> Australia, Asia, Africa</div>
+            <div class="spider-card-meta-item"><strong>Trait:</strong> Moves up to 1 m per second</div>
+          </div>
+          <div class="spider-card-extra">
+            Despite their size (leg span up to 30cm), huntsman spiders are harmless to humans and actively hunt cockroaches.
+          </div>
+        </article>
+
+        <!-- Black Widow -->
+        <article class="spider-card spider-card--black-widow glass-card" data-reveal="up">
+          <span class="spider-card-icon" aria-hidden="true">⚫</span>
+          <h3 class="spider-card-name">Black Widow</h3>
+          <p class="spider-card-family">Theridiidae</p>
+          <p class="spider-card-description">
+            Recognised worldwide by the red hourglass on the female's abdomen.
+            The black widow's venom is 15× more potent than a rattlesnake's,
+            though bites are rarely fatal with modern medical care.
+          </p>
+          <div class="spider-card-meta">
+            <div class="spider-card-meta-item"><strong>Habitat:</strong> Americas — dry, warm regions</div>
+            <div class="spider-card-meta-item"><strong>Trait:</strong> Neurotoxic venom 15× rattlesnake's</div>
+          </div>
+          <div class="spider-card-extra">
+            Male black widows are 25% the size of females. The "widow" name refers to rare post-mating cannibalism observed in captivity.
+          </div>
+        </article>
+
+      </div><!-- /.cards-grid -->
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ANATOMY SECTION
+       ============================================================ -->
+  <section id="anatomy">
+    <div class="section-inner">
+      <h2 data-reveal="fade">SPIDER ANATOMY</h2>
+      <div class="section-divider"></div>
+
+      <div class="anatomy-container">
+        <!-- Anatomy diagram wrapper -->
+        <div class="anatomy-wrapper" data-reveal="fade">
+
+          <!-- Inline SVG spider diagram -->
+          <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Spider anatomy diagram" role="img">
+            <defs>
+              <filter id="bodyGlow">
+                <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <!-- Cephalothorax (head + thorax) -->
+            <ellipse cx="160" cy="150" rx="50" ry="40"
+              fill="rgba(255,255,255,0.06)"
+              stroke="rgba(120,184,126,0.8)"
+              stroke-width="1.5"
+              filter="url(#bodyGlow)"/>
+
+            <!-- Abdomen -->
+            <ellipse cx="265" cy="155" rx="65" ry="55"
+              fill="rgba(255,255,255,0.05)"
+              stroke="rgba(120,184,126,0.7)"
+              stroke-width="1.5"
+              filter="url(#bodyGlow)"/>
+
+            <!-- Pedicel (waist connecting the two body parts) -->
+            <ellipse cx="212" cy="152" rx="8" ry="6"
+              fill="rgba(255,255,255,0.06)"
+              stroke="rgba(120,184,126,0.6)"
+              stroke-width="1"/>
+
+            <!-- 8 Eyes — 2 rows at front of cephalothorax -->
+            <!-- Main row (4 large eyes) -->
+            <circle cx="122" cy="138" r="4" fill="rgba(220,240,220,0.9)" stroke="rgba(120,184,126,0.8)" stroke-width="0.5"/>
+            <circle cx="133" cy="134" r="4.5" fill="rgba(220,240,220,0.95)" stroke="rgba(120,184,126,0.9)" stroke-width="0.5"/>
+            <circle cx="145" cy="132" r="4.5" fill="rgba(220,240,220,0.95)" stroke="rgba(120,184,126,0.9)" stroke-width="0.5"/>
+            <circle cx="157" cy="134" r="4" fill="rgba(220,240,220,0.9)" stroke="rgba(120,184,126,0.8)" stroke-width="0.5"/>
+            <!-- Secondary row (4 smaller eyes) -->
+            <circle cx="118" cy="148" r="2.5" fill="rgba(200,220,200,0.7)"/>
+            <circle cx="128" cy="145" r="2.5" fill="rgba(200,220,200,0.7)"/>
+            <circle cx="152" cy="145" r="2.5" fill="rgba(200,220,200,0.7)"/>
+            <circle cx="162" cy="148" r="2.5" fill="rgba(200,220,200,0.7)"/>
+
+            <!-- Chelicerae (fangs/mouthparts) -->
+            <path d="M 130 168 Q 122 178 118 192" stroke="rgba(120,184,126,0.85)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M 140 170 Q 136 180 134 194" stroke="rgba(120,184,126,0.85)" stroke-width="2" stroke-linecap="round"/>
+            <!-- Fang tips -->
+            <circle cx="118" cy="193" r="3" fill="rgba(139,26,26,0.8)" stroke="rgba(180,60,60,0.8)" stroke-width="1"/>
+            <circle cx="134" cy="195" r="3" fill="rgba(139,26,26,0.8)" stroke="rgba(180,60,60,0.8)" stroke-width="1"/>
+
+            <!-- Pedipalps (feelers beside mouth) -->
+            <path d="M 115 160 Q 105 155 96 148 Q 90 140 88 130" stroke="rgba(120,184,126,0.7)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            <path d="M 148 172 Q 142 180 136 188 Q 130 196 128 205" stroke="rgba(120,184,126,0.7)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+
+            <!-- Legs — 4 pairs, 4 on each side -->
+            <!-- Left legs -->
+            <path d="M 118 138 Q 95 120 72 108 Q 56 100 40 96" stroke="rgba(120,184,126,0.85)" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <path d="M 112 148 Q 88 138 62 132 Q 46 128 28 130" stroke="rgba(120,184,126,0.85)" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <path d="M 112 158 Q 88 162 62 170 Q 46 175 30 180" stroke="rgba(120,184,126,0.85)" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <path d="M 118 166 Q 96 178 72 192 Q 56 202 42 212" stroke="rgba(120,184,126,0.85)" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <!-- Right legs -->
+            <path d="M 202 138 Q 224 118 248 106 Q 264 98 280 94" stroke="rgba(120,184,126,0.85)" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <path d="M 207 148 Q 230 138 256 132 Q 272 128 292 130" stroke="rgba(120,184,126,0.85)" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <path d="M 207 160 Q 230 164 256 172 Q 272 178 290 182" stroke="rgba(120,184,126,0.85)" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <path d="M 202 168 Q 224 182 248 196 Q 264 206 278 216" stroke="rgba(120,184,126,0.85)" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+
+            <!-- Spinnerets (at rear of abdomen) -->
+            <circle cx="318" cy="162" r="4.5" fill="rgba(255,255,255,0.06)" stroke="rgba(120,184,126,0.7)" stroke-width="1.2"/>
+            <circle cx="318" cy="174" r="4" fill="rgba(255,255,255,0.05)" stroke="rgba(120,184,126,0.65)" stroke-width="1.2"/>
+            <!-- Silk threads from spinnerets -->
+            <line x1="323" y1="162" x2="360" y2="145" stroke="rgba(120,184,126,0.3)" stroke-width="0.7" stroke-dasharray="3,2"/>
+            <line x1="323" y1="170" x2="365" y2="170" stroke="rgba(120,184,126,0.3)" stroke-width="0.7" stroke-dasharray="3,2"/>
+            <line x1="323" y1="176" x2="358" y2="195" stroke="rgba(120,184,126,0.3)" stroke-width="0.7" stroke-dasharray="3,2"/>
+
+            <!-- Abdomen markings (decorative) -->
+            <ellipse cx="252" cy="148" rx="12" ry="8" fill="rgba(74,124,78,0.15)" stroke="none"/>
+            <ellipse cx="272" cy="158" rx="10" ry="7" fill="rgba(74,124,78,0.1)" stroke="none"/>
+          </svg>
+
+          <!-- Anatomy label buttons -->
+          <button class="anatomy-label"
+            data-part="Eyes"
+            data-desc="Up to 8 simple eyes arranged in species-specific patterns. Different rows serve distance versus motion detection. Jumping spiders have the sharpest vision of any invertebrate."
+            style="top:25%; left:35%;">
+            Eyes
+          </button>
+
+          <button class="anatomy-label"
+            data-part="Chelicerae"
+            data-desc="Fang-like mouthparts used to inject venom and manipulate prey. Most spider chelicerae move vertically (like a bear trap). The fangs are hollow to deliver venom."
+            style="top:68%; left:32%;">
+            Chelicerae
+          </button>
+
+          <button class="anatomy-label"
+            data-part="Pedipalps"
+            data-desc="Appendages flanking the mouth used for sensing, grooming, and in males, sperm transfer. In mature males the pedipalp tips swell into complex sperm-transfer organs."
+            style="top:55%; left:22%;">
+            Pedipalps
+          </button>
+
+          <button class="anatomy-label"
+            data-part="Cephalothorax"
+            data-desc="The fused head-and-thorax unit bearing all legs and sensory organs. Also called the prosoma, it contains the brain, eyes, and attachment points for all four pairs of legs."
+            style="top:42%; left:38%;">
+            Cephalothorax
+          </button>
+
+          <button class="anatomy-label"
+            data-part="Abdomen"
+            data-desc="Soft hind segment (opisthosoma) containing the digestive system, silk glands, heart, and reproductive organs. The abdomen never bears legs but carries the spinnerets."
+            style="top:38%; left:65%;">
+            Abdomen
+          </button>
+
+          <button class="anatomy-label"
+            data-part="Legs"
+            data-desc="Four pairs of articulated legs, each with two claws at the tip. Legs can detect vibration via slit sensilla and often bear dense sensory hairs (setae) for touch and smell."
+            style="top:78%; left:44%;">
+            Legs
+          </button>
+
+          <button class="anatomy-label"
+            data-part="Spinnerets"
+            data-desc="Rear silk-producing organs — spiders may have 2–8 spinnerets producing different silk types for webs, egg sacs, draglines, and prey-wrapping. Each nozzle is called a spigot."
+            style="top:70%; left:76%;">
+            Spinnerets
+          </button>
+
+          <!-- Single shared tooltip (positioned by JS) -->
+          <div id="anatomy-tooltip" role="tooltip" aria-live="polite">
+            <div class="tooltip-title"></div>
+            <div class="tooltip-desc"></div>
+          </div>
+
+        </div><!-- /.anatomy-wrapper -->
+
+        <p class="anatomy-info" data-reveal="up">
+          Hover or tap any label to discover the function of each body part.
+          Spiders belong to the class Arachnida — their body plan has remained
+          largely unchanged for over 300 million years.
+        </p>
+      </div><!-- /.anatomy-container -->
+    </div>
+  </section>
+
+  <!-- ============================================================
+       HABITATS SECTION
+       ============================================================ -->
+  <section id="habitats">
+    <div class="section-inner">
+      <h2 data-reveal="fade">SPIDER HABITATS</h2>
+      <div class="section-divider"></div>
+      <div class="cards-grid">
+
+        <article class="habitat-card glass-card" data-reveal="up">
+          <span class="habitat-card-icon" aria-hidden="true">🌲</span>
+          <h3 class="habitat-card-name">Forests</h3>
+          <p class="habitat-card-desc">
+            The richest spider habitats on Earth. From leaf litter to forest canopy,
+            species exploit every niche. Orb-weavers string webs between branches
+            while trapdoor spiders lurk beneath the soil.
+          </p>
+        </article>
+
+        <article class="habitat-card glass-card" data-reveal="up">
+          <span class="habitat-card-icon" aria-hidden="true">🏜</span>
+          <h3 class="habitat-card-name">Deserts</h3>
+          <p class="habitat-card-desc">
+            Desert spiders are masters of water conservation. Many are nocturnal,
+            avoiding scorching daytime heat. The camel spider and wolf spider
+            are common desert hunters, capable of surviving weeks without water.
+          </p>
+        </article>
+
+        <article class="habitat-card glass-card" data-reveal="up">
+          <span class="habitat-card-icon" aria-hidden="true">🌾</span>
+          <h3 class="habitat-card-name">Grasslands</h3>
+          <p class="habitat-card-desc">
+            Open grasslands support vast spider populations hidden among grass
+            stems and roots. Sheet-web spiders create extensive horizontal
+            webs close to the ground to intercept low-flying insects.
+          </p>
+        </article>
+
+        <article class="habitat-card glass-card" data-reveal="up">
+          <span class="habitat-card-icon" aria-hidden="true">🕳</span>
+          <h3 class="habitat-card-name">Caves</h3>
+          <p class="habitat-card-desc">
+            Cave-dwelling spiders have evolved over millennia in total darkness.
+            Many are eyeless or nearly so, relying entirely on vibration to
+            detect prey. Some species live only in a single cave system.
+          </p>
+        </article>
+
+        <article class="habitat-card glass-card" data-reveal="up">
+          <span class="habitat-card-icon" aria-hidden="true">🌿</span>
+          <h3 class="habitat-card-name">Wetlands</h3>
+          <p class="habitat-card-desc">
+            The diving bell spider (<em>Argyroneta aquatica</em>) lives almost
+            entirely underwater, breathing from an air bubble it maintains with
+            silk. Other species hunt at water's surface, able to walk on water.
+          </p>
+        </article>
+
+        <article class="habitat-card glass-card" data-reveal="up">
+          <span class="habitat-card-icon" aria-hidden="true">🏙</span>
+          <h3 class="habitat-card-name">Urban Environments</h3>
+          <p class="habitat-card-desc">
+            Cities are surprisingly rich spider habitats. House spiders exploit
+            indoor warmth and artificial lighting that attracts insects.
+            Studies show urban spiders are often larger and more successful
+            than their rural counterparts.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       HOW SPIDERS HUNT SECTION
+       ============================================================ -->
+  <section id="hunt">
+    <div class="section-inner">
+      <h2 data-reveal="fade">HOW SPIDERS HUNT</h2>
+      <div class="section-divider"></div>
+      <div class="hunt-grid">
+
+        <article class="hunt-card glass-card" data-reveal="left">
+          <span class="hunt-card-icon" aria-hidden="true">🕸</span>
+          <h3 class="hunt-card-title">Web Building</h3>
+          <p class="hunt-card-desc">
+            The most iconic hunting strategy. Orb-weavers, cobweb spiders, and funnel-web
+            builders construct geometrically precise traps from silk. Sticky spiral threads
+            snare insects mid-flight while the spider waits at the hub or in a retreat
+            nearby, monitoring vibrations through signal threads. A web can catch prey
+            worth many times the energy invested in its construction.
+          </p>
+        </article>
+
+        <article class="hunt-card glass-card" data-reveal="up">
+          <span class="hunt-card-icon" aria-hidden="true">🎯</span>
+          <h3 class="hunt-card-title">Ambush</h3>
+          <p class="hunt-card-desc">
+            Crab spiders, trapdoor spiders, and flower spiders rely on concealment
+            and explosive speed rather than webs. Crab spiders match the colour of
+            flowers and seize visiting pollinators. Trapdoor spiders construct
+            hinged burrow lids, erupting with sub-millisecond strike speed when
+            prey triggers vibration sensors embedded in the surrounding soil.
+          </p>
+        </article>
+
+        <article class="hunt-card glass-card" data-reveal="right">
+          <span class="hunt-card-icon" aria-hidden="true">🏃</span>
+          <h3 class="hunt-card-title">Active Hunting</h3>
+          <p class="hunt-card-desc">
+            Wolf spiders, jumping spiders, and huntsman spiders actively pursue prey.
+            Jumping spiders stalk insects with cat-like precision, calculating the
+            optimal trajectory before leaping. Wolf spiders sprint at their quarry
+            across open ground. All active hunters produce a dragline of silk as
+            they move — a safety rope that also marks territory and leaves chemical trails.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SPIDER WEB SECTION
+       ============================================================ -->
+  <section id="web">
+    <div class="section-inner">
+      <h2 data-reveal="fade">SPIDER SILK</h2>
+      <div class="section-divider"></div>
+      <div class="web-section-inner">
+
+        <!-- Interactive web SVG -->
+        <div class="web-visual-container" data-reveal="fade">
+          <svg id="spider-web-svg" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-label="Interactive spider web diagram" role="img">
+
+            <!-- SVG filter for glow effect on highlighted strands -->
+            <defs>
+              <filter id="webStrandGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="3" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <!-- Center point: 250,250 -->
+
+            <!--
+              8 radial spokes from center (250,250) to edges
+              Angles: 0°, 45°, 90°, 135°, 180°, 225°, 270°, 315°
+              data-cx/data-cy = midpoint of each spoke (halfway = 125px from center)
+            -->
+            <!-- Spoke 0°   → right    (250,250)→(480,250)  mid:(365,250) -->
+            <line data-strand="s0"  data-cx="365" data-cy="250" x1="250" y1="250" x2="480" y2="250"/>
+            <!-- Spoke 45°  → bottom-right (250,250)→(413,413)  mid:(331,331) -->
+            <line data-strand="s1"  data-cx="331" data-cy="331" x1="250" y1="250" x2="413" y2="413"/>
+            <!-- Spoke 90°  → down    (250,250)→(250,480)  mid:(250,365) -->
+            <line data-strand="s2"  data-cx="250" data-cy="365" x1="250" y1="250" x2="250" y2="480"/>
+            <!-- Spoke 135° → bottom-left (250,250)→(87,413)   mid:(168,331) -->
+            <line data-strand="s3"  data-cx="168" data-cy="331" x1="250" y1="250" x2="87"  y2="413"/>
+            <!-- Spoke 180° → left    (250,250)→(20,250)   mid:(135,250) -->
+            <line data-strand="s4"  data-cx="135" data-cy="250" x1="250" y1="250" x2="20"  y2="250"/>
+            <!-- Spoke 225° → top-left    (250,250)→(87,87)    mid:(168,168) -->
+            <line data-strand="s5"  data-cx="168" data-cy="168" x1="250" y1="250" x2="87"  y2="87"/>
+            <!-- Spoke 270° → up      (250,250)→(250,20)   mid:(250,135) -->
+            <line data-strand="s6"  data-cx="250" data-cy="135" x1="250" y1="250" x2="250" y2="20"/>
+            <!-- Spoke 315° → top-right   (250,250)→(413,87)   mid:(331,168) -->
+            <line data-strand="s7"  data-cx="331" data-cy="168" x1="250" y1="250" x2="413" y2="87"/>
+
+            <!--
+              6 concentric rings — each ring built from 8 line segments
+              Radii: r1=45, r2=85, r3=125, r4=165, r5=200, r6=225
+              Intersection points on spoke k at angle θk = k*45° from 0°:
+                x = 250 + r*cos(θk),  y = 250 + r*sin(θk)
+              Values pre-calculated below.
+            -->
+
+            <!-- RING 1 (r=45) -->
+            <line data-strand="r1s0" data-cx="363" data-cy="250"  x1="295" y1="250" x2="282" y2="282"/>
+            <line data-strand="r1s1" data-cx="282" data-cy="282"  x1="282" y1="282" x2="250" y2="295"/>
+            <line data-strand="r1s2" data-cx="250" data-cy="295"  x1="250" y1="295" x2="218" y2="282"/>
+            <line data-strand="r1s3" data-cx="218" data-cy="282"  x1="218" y1="282" x2="205" y2="250"/>
+            <line data-strand="r1s4" data-cx="205" data-cy="250"  x1="205" y1="250" x2="218" y2="218"/>
+            <line data-strand="r1s5" data-cx="218" data-cy="218"  x1="218" y1="218" x2="250" y2="205"/>
+            <line data-strand="r1s6" data-cx="250" data-cy="205"  x1="250" y1="205" x2="282" y2="218"/>
+            <line data-strand="r1s7" data-cx="282" data-cy="218"  x1="282" y1="218" x2="295" y2="250"/>
+
+            <!-- RING 2 (r=85) -->
+            <line data-strand="r2s0" data-cx="335" data-cy="250"  x1="335" y1="250" x2="310" y2="310"/>
+            <line data-strand="r2s1" data-cx="310" data-cy="310"  x1="310" y1="310" x2="250" y2="335"/>
+            <line data-strand="r2s2" data-cx="250" data-cy="335"  x1="250" y1="335" x2="190" y2="310"/>
+            <line data-strand="r2s3" data-cx="190" data-cy="310"  x1="190" y1="310" x2="165" y2="250"/>
+            <line data-strand="r2s4" data-cx="165" data-cy="250"  x1="165" y1="250" x2="190" y2="190"/>
+            <line data-strand="r2s5" data-cx="190" data-cy="190"  x1="190" y1="190" x2="250" y2="165"/>
+            <line data-strand="r2s6" data-cx="250" data-cy="165"  x1="250" y1="165" x2="310" y2="190"/>
+            <line data-strand="r2s7" data-cx="310" data-cy="190"  x1="310" y1="190" x2="335" y2="250"/>
+
+            <!-- RING 3 (r=125) -->
+            <line data-strand="r3s0" data-cx="375" data-cy="250"  x1="375" y1="250" x2="338" y2="338"/>
+            <line data-strand="r3s1" data-cx="338" data-cy="338"  x1="338" y1="338" x2="250" y2="375"/>
+            <line data-strand="r3s2" data-cx="250" data-cy="375"  x1="250" y1="375" x2="162" y2="338"/>
+            <line data-strand="r3s3" data-cx="162" data-cy="338"  x1="162" y1="338" x2="125" y2="250"/>
+            <line data-strand="r3s4" data-cx="125" data-cy="250"  x1="125" y1="250" x2="162" y2="162"/>
+            <line data-strand="r3s5" data-cx="162" data-cy="162"  x1="162" y1="162" x2="250" y2="125"/>
+            <line data-strand="r3s6" data-cx="250" data-cy="125"  x1="250" y1="125" x2="338" y2="162"/>
+            <line data-strand="r3s7" data-cx="338" data-cy="162"  x1="338" y1="162" x2="375" y2="250"/>
+
+            <!-- RING 4 (r=165) -->
+            <line data-strand="r4s0" data-cx="415" data-cy="250"  x1="415" y1="250" x2="367" y2="367"/>
+            <line data-strand="r4s1" data-cx="367" data-cy="367"  x1="367" y1="367" x2="250" y2="415"/>
+            <line data-strand="r4s2" data-cx="250" data-cy="415"  x1="250" y1="415" x2="133" y2="367"/>
+            <line data-strand="r4s3" data-cx="133" data-cy="367"  x1="133" y1="367" x2="85"  y2="250"/>
+            <line data-strand="r4s4" data-cx="85"  data-cy="250"  x1="85"  y1="250" x2="133" y2="133"/>
+            <line data-strand="r4s5" data-cx="133" data-cy="133"  x1="133" y1="133" x2="250" y2="85"/>
+            <line data-strand="r4s6" data-cx="250" data-cy="85"   x1="250" y1="85"  x2="367" y2="133"/>
+            <line data-strand="r4s7" data-cx="367" data-cy="133"  x1="367" y1="133" x2="415" y2="250"/>
+
+            <!-- RING 5 (r=200) -->
+            <line data-strand="r5s0" data-cx="450" data-cy="250"  x1="450" y1="250" x2="391" y2="391"/>
+            <line data-strand="r5s1" data-cx="391" data-cy="391"  x1="391" y1="391" x2="250" y2="450"/>
+            <line data-strand="r5s2" data-cx="250" data-cy="450"  x1="250" y1="450" x2="109" y2="391"/>
+            <line data-strand="r5s3" data-cx="109" data-cy="391"  x1="109" y1="391" x2="50"  y2="250"/>
+            <line data-strand="r5s4" data-cx="50"  data-cy="250"  x1="50"  y1="250" x2="109" y2="109"/>
+            <line data-strand="r5s5" data-cx="109" data-cy="109"  x1="109" y1="109" x2="250" y2="50"/>
+            <line data-strand="r5s6" data-cx="250" data-cy="50"   x1="250" y1="50"  x2="391" y2="109"/>
+            <line data-strand="r5s7" data-cx="391" data-cy="109"  x1="391" y1="109" x2="450" y2="250"/>
+
+            <!-- RING 6 (r=225) — outer ring, partial (fits viewBox) -->
+            <line data-strand="r6s0" data-cx="470" data-cy="250"  x1="470" y1="250" x2="409" y2="409"/>
+            <line data-strand="r6s1" data-cx="409" data-cy="409"  x1="409" y1="409" x2="250" y2="470"/>
+            <line data-strand="r6s2" data-cx="250" data-cy="470"  x1="250" y1="470" x2="91"  y2="409"/>
+            <line data-strand="r6s3" data-cx="91"  data-cy="409"  x1="91"  y1="409" x2="30"  y2="250"/>
+            <line data-strand="r6s4" data-cx="30"  data-cy="250"  x1="30"  y1="250" x2="91"  y2="91"/>
+            <line data-strand="r6s5" data-cx="91"  data-cy="91"   x1="91"  y1="91"  x2="250" y2="30"/>
+            <line data-strand="r6s6" data-cx="250" data-cy="30"   x1="250" y1="30"  x2="409" y2="91"/>
+            <line data-strand="r6s7" data-cx="409" data-cy="91"   x1="409" y1="91"  x2="470" y2="250"/>
+
+            <!-- Spider at center -->
+            <g transform="translate(235,235)">
+              <!-- Abdomen -->
+              <ellipse cx="15" cy="22" rx="8" ry="10" fill="rgba(50,80,52,0.95)" stroke="rgba(120,184,126,0.8)" stroke-width="1"/>
+              <!-- Cephalothorax -->
+              <ellipse cx="15" cy="10" rx="6" ry="6" fill="rgba(74,124,78,0.9)" stroke="rgba(120,184,126,0.8)" stroke-width="1"/>
+              <!-- Eyes -->
+              <circle cx="12" cy="7" r="1.5" fill="rgba(220,240,220,0.9)"/>
+              <circle cx="18" cy="7" r="1.5" fill="rgba(220,240,220,0.9)"/>
+              <!-- Legs -->
+              <line x1="9" y1="8"  x2="0"  y2="2"  stroke="rgba(120,184,126,0.9)" stroke-width="1"/>
+              <line x1="9" y1="11" x2="-1" y2="10" stroke="rgba(120,184,126,0.9)" stroke-width="1"/>
+              <line x1="9" y1="14" x2="-1" y2="18" stroke="rgba(120,184,126,0.9)" stroke-width="1"/>
+              <line x1="9" y1="17" x2="2"  y2="24" stroke="rgba(120,184,126,0.9)" stroke-width="1"/>
+              <line x1="21" y1="8"  x2="30" y2="2"  stroke="rgba(120,184,126,0.9)" stroke-width="1"/>
+              <line x1="21" y1="11" x2="31" y2="10" stroke="rgba(120,184,126,0.9)" stroke-width="1"/>
+              <line x1="21" y1="14" x2="31" y2="18" stroke="rgba(120,184,126,0.9)" stroke-width="1"/>
+              <line x1="21" y1="17" x2="28" y2="24" stroke="rgba(120,184,126,0.9)" stroke-width="1"/>
+            </g>
+
+          </svg>
+        </div><!-- /.web-visual-container -->
+
+        <!-- Web info text -->
+        <div class="web-info" data-reveal="right">
+          <h3>Silk: Nature's Masterpiece</h3>
+          <p>
+            Spider silk is one of the most extraordinary materials in nature.
+            Weight-for-weight, dragline silk is stronger than high-grade steel and
+            tougher than Kevlar — it can stretch up to 40% of its length before
+            breaking without losing its strength.
+          </p>
+          <p>
+            A single spider can produce up to seven distinct types of silk, each
+            engineered for a specific purpose: structural support, catching prey,
+            wrapping meals, protecting eggs, or creating a personal safety line.
+          </p>
+          <p>
+            Move your cursor over the web to see the silk respond. Each strand
+            represents a different type of thread — radial threads for structure,
+            spiral threads for stickiness.
+          </p>
+          <div class="web-fact">
+            ⚡ Spider silk conducts electricity — scientists are studying it for
+            use in biomedical implants and next-generation electronics.
+          </div>
+        </div>
+
+      </div><!-- /.web-section-inner -->
+    </div>
+  </section>
+
+  <!-- ============================================================
+       INTERESTING FACTS SECTION
+       ============================================================ -->
+  <section id="facts">
+    <div class="section-inner">
+      <h2 data-reveal="fade">INTERESTING FACTS</h2>
+      <div class="section-divider"></div>
+      <div class="facts-grid">
+
+        <div class="fact-card" data-reveal="up">
+          <span class="fact-card-icon" aria-hidden="true">🌍</span>
+          <p class="fact-card-text">
+            There are more than <strong>45,000 described spider species</strong> — and scientists estimate thousands more are yet to be discovered.
+          </p>
+        </div>
+
+        <div class="fact-card" data-reveal="up">
+          <span class="fact-card-icon" aria-hidden="true">⚖️</span>
+          <p class="fact-card-text">
+            The world's spiders collectively eat an estimated <strong>400–800 million tons of prey per year</strong> — more than the combined weight of all humans on Earth.
+          </p>
+        </div>
+
+        <div class="fact-card" data-reveal="up">
+          <span class="fact-card-icon" aria-hidden="true">🧬</span>
+          <p class="fact-card-text">
+            Spiders first evolved around <strong>400 million years ago</strong> in the Devonian period — predating the dinosaurs by 170 million years.
+          </p>
+        </div>
+
+        <div class="fact-card" data-reveal="up">
+          <span class="fact-card-icon" aria-hidden="true">💧</span>
+          <p class="fact-card-text">
+            The diving bell spider (<em>Argyroneta aquatica</em>) is the only spider that <strong>lives almost entirely underwater</strong>, breathing from a silk air bubble.
+          </p>
+        </div>
+
+        <div class="fact-card" data-reveal="up">
+          <span class="fact-card-icon" aria-hidden="true">🔬</span>
+          <p class="fact-card-text">
+            Spider silk proteins are being researched for use in <strong>bulletproof vests, surgical sutures,</strong> and optical fibre technology.
+          </p>
+        </div>
+
+        <div class="fact-card" data-reveal="up">
+          <span class="fact-card-icon" aria-hidden="true">🧭</span>
+          <p class="fact-card-text">
+            Spiders <strong>balloon through the air</strong> using silk threads caught by wind — some have been found over 4km high in the atmosphere.
+          </p>
+        </div>
+
+        <div class="fact-card" data-reveal="up">
+          <span class="fact-card-icon" aria-hidden="true">🫀</span>
+          <p class="fact-card-text">
+            Spiders have <strong>blue blood</strong> — their haemolymph uses copper-based haemocyanin instead of iron-based haemoglobin to carry oxygen.
+          </p>
+        </div>
+
+        <div class="fact-card" data-reveal="up">
+          <span class="fact-card-icon" aria-hidden="true">🧠</span>
+          <p class="fact-card-text">
+            Jumping spider brains are so large relative to their body that <strong>brain tissue extends into their legs</strong> — they are proportionally among the most intelligent invertebrates.
+          </p>
+        </div>
+
+        <div class="fact-card" data-reveal="up">
+          <span class="fact-card-icon" aria-hidden="true">🌡️</span>
+          <p class="fact-card-text">
+            The only continent <strong>without native spiders</strong> is Antarctica — though a few species have been found on sub-Antarctic islands nearby.
+          </p>
+        </div>
+
+        <div class="fact-card" data-reveal="up">
+          <span class="fact-card-icon" aria-hidden="true">🎭</span>
+          <p class="fact-card-text">
+            Many spiders perform elaborate <strong>courtship dances</strong> — male peacock spiders (Maratus) have vibrant abdominal flaps they display in complex choreography to attract females.
+          </p>
+        </div>
+
+      </div><!-- /.facts-grid -->
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SPIDER REACTION SECTION
+       ============================================================ -->
+  <section id="reaction">
+    <div class="section-inner">
+      <h2 data-reveal="fade">WHAT DOES THE SPIDER THINK?</h2>
+      <div class="section-divider"></div>
+      <div class="reaction-widget" data-reveal="up">
+        <span class="reaction-spider" aria-hidden="true">🕷</span>
+        <button class="ask-btn" id="ask-spider-btn" type="button">ASK THE SPIDER</button>
+        <p id="spider-reaction-output" aria-live="polite" aria-atomic="true"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CLOSING SECTION
+       ============================================================ -->
+  <section id="closing">
+    <div class="section-inner">
+      <h2 data-reveal="fade">SMALL CREATURE. BIG WORLD.</h2>
+      <div class="section-divider"></div>
+      <p class="closing-text" data-reveal="up">
+        From the gossamer threads of a garden orb-web shining in morning dew,
+        to the ancient trapdoor burrow hidden in desert sand, spiders have shaped
+        ecosystems and inspired human imagination for as long as we have walked
+        this Earth. They eat our pests, enrich our soils, and remind us that
+        even the smallest creatures carry extraordinary stories.
+        <br><br>
+        Next time you find a spider in your home — consider giving it a name.
+      </p>
+      <button id="back-to-top" type="button">BACK TO TOP</button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer>
+    <p>🕷 Spider — Eight Legs. Endless Stories. &nbsp;|&nbsp; An informational website about arachnids.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
